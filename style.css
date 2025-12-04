@@ -1,0 +1,171 @@
+*{
+  padding: 0;
+  margin: 0;
+  font-family: sans-serif;
+  box-sizing: border-box;
+}
+.container{
+  background: linear-gradient(135deg, #153677, #4e085f, #153677, #4e085f, #153677);
+  width: 100%;
+  min-height: 100vh;
+  padding: 10px;
+}
+.todo-app{
+  width: 100%;
+  background: #fff;
+  max-width: 540px;
+  margin: 70px auto 20px;
+  padding: 40px 30px 70px;
+  border-radius: 10px;
+}
+.todo-app h2{
+  color: #002765;
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+.todo-app h2 svg{
+  width: 20px;
+  margin-left: 10px;
+}
+#summary{
+  margin-top: 5px;
+  font-size: 15px;
+  color: #555;
+  padding: 10px;
+}
+#summary p{
+  margin: 4px 0;
+}
+#total-tasks{
+  font-size: 20px;
+  color: #0cc4d2;
+}
+#tasks-left{
+  font-size: 20px;
+  color: red;
+}
+#tasks-done{
+  font-size: 20px;
+  color: green;
+}
+.row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #edeef0;
+  border-radius: 30px;
+  padding-left: 20px;
+  margin-bottom: 25px;
+}
+input{
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 10px;
+  font-weight: 14px;
+}
+button{
+  border: none;
+  outline: none;
+  padding: 16px 50px;
+  background: rgba(4, 70, 4, 0.787);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 40px;
+}
+ul li{
+  list-style: none;
+  font-size: 17px;
+  padding: 12px 8px 10px 50px;
+  user-select: none;
+  cursor: pointer;
+  position: relative;
+}
+ul li::before{
+  content: '';
+  position: absolute;
+  height: 28px;
+  width: 28px;
+  border-radius: 50%;
+  background-image: url(radio-button-unchecked-svgrepo-com.svg);
+  background-size: cover;
+  background-position: center;
+  top: 8px;
+  left: 8px;
+}
+ul li.checked{
+  color: #555;
+  text-decoration: line-through;
+}
+ul li.checked::before{
+  background-image: url(checked-svgrepo-com.svg);
+}
+ul li span{
+  position: absolute;
+  right: 0;
+  top: 5px;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  line-height: 40px;
+  color: #555;
+  text-align: center;
+  border-radius: 50%;
+}
+ul li span:hover{
+  background: #edeef0;
+}
+#toastBox{
+  position: absolute;
+  top: 30px;
+  right: 10px;
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 20px;
+}
+.toast{
+  width: 250px;
+  height: 80px;
+  background: #fff;
+  font-weight: 500;
+  margin: 15px 0;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  position: relative;
+  transform: translateX(100%);
+  animation: moveleft 0.5s linear forwards;
+}
+@keyframes moveleft{
+  100%{
+    transform: translateX(0);
+  }
+}
+.toast::after{
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(10deg, #4454e2, #22bdd2);
+  animation: anim 3s linear;
+}
+@keyframes anim{
+  100%{
+    width: 0;
+  }
+}
+.toast.error::after{
+  background: red;
+}
+.toast.complete::after{
+  background: green;
+}
+
+
